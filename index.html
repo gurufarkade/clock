@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Black & White Clock</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #000;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      font-family: 'Courier New', monospace;
+      color: #fff;
+    }
+
+    .clock {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .segment {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .segment span.value {
+      font-size: clamp(60px, 15vw, 140px);
+      font-weight: 700;
+      letter-spacing: 4px;
+      line-height: 1;
+      min-width: 2ch;
+      text-align: center;
+    }
+
+    .segment span.label {
+      font-size: 12px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: #666;
+      margin-top: 8px;
+    }
+
+    .colon {
+      font-size: clamp(60px, 15vw, 140px);
+      font-weight: 700;
+      padding-bottom: 28px;
+      color: #444;
+      user-select: none;
+    }
+
+    .date {
+      margin-top: 32px;
+      font-size: 14px;
+      letter-spacing: 6px;
+      color: #555;
+      text-transform: uppercase;
+    }
+  </style>
+</head>
+<body>
+  <div class="clock">
+    <div class="segment">
+      <span class="value" id="hours">00</span>
+      <span class="label">hours</span>
+    </div>
+    <div class="colon">:</div>
+    <div class="segment">
+      <span class="value" id="minutes">00</span>
+      <span class="label">minutes</span>
+    </div>
+    <div class="colon">:</div>
+    <div class="segment">
+      <span class="value" id="seconds">00</span>
+      <span class="label">seconds</span>
+    </div>
+  </div>
+  <div class="date" id="date"></div>
+
+  <script>
+    const days = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+    const months = ['January','February','March','April','May','June',
+                    'July','August','September','October','November','December'];
+
+    function pad(n) {
+      return String(n).padStart(2, '0');
+    }
+
+    function tick() {
+      const now = new Date();
+      document.getElementById('hours').textContent   = pad(now.getHours());
+      document.getElementById('minutes').textContent = pad(now.getMinutes());
+      document.getElementById('seconds').textContent = pad(now.getSeconds());
+      document.getElementById('date').textContent =
+        `${days[now.getDay()]}  •  ${months[now.getMonth()]} ${now.getDate()}, ${now.getFullYear()}`;
+    }
+
+    tick();
+    setInterval(tick, 1000);
+  </script>
+</body>
+</html>
